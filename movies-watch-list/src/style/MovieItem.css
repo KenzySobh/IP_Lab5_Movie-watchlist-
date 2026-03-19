@@ -1,0 +1,108 @@
+.movie-item {
+  background: linear-gradient(135deg, #ffffff 0%, #f9fafb 100%);
+  border-radius: var(--radius-lg);
+  padding: 1.25rem;
+  margin-bottom: 1rem;
+  box-shadow: var(--shadow-md);
+  border: 1px solid var(--border-color);
+  transition: var(--transition);
+  position: relative;
+  overflow: hidden;
+  animation: slideIn 0.3s ease-out;
+}
+
+.movie-item:hover {
+  transform: translateY(-2px);
+  box-shadow: var(--shadow-lg);
+  border-color: var(--primary-color);
+}
+
+/* Colored left border based on rating */
+.movie-item::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  top: 0;
+  bottom: 0;
+  width: 4px;
+  background: linear-gradient(180deg,
+    var(--primary-color),
+    var(--success-color),
+    var(--warning-color));
+  border-radius: var(--radius-lg) 0 0 var(--radius-lg);
+}
+
+.movie-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  margin-bottom: 1rem;
+}
+
+.movie-title {
+  margin: 0;
+  color: var(--dark-color);
+  font-size: 1.25rem;
+  font-weight: 600;
+}
+
+.btn-remove {
+  background-color: var(--danger-color);
+  color: white;
+  border: none;
+  border-radius: var(--radius-md);
+  padding: 0.5rem 1rem;
+  font-size: 0.875rem;
+  font-weight: 500;
+  cursor: pointer;
+  transition: var(--transition);
+  display: inline-flex;
+  align-items: center;
+  gap: 0.375rem;
+}
+
+.btn-remove::before {
+  content: '🗑️';
+  font-size: 1rem;
+}
+
+.btn-remove:hover {
+  background-color: #dc2626;
+  transform: scale(1.05);
+}
+
+.btn-remove:active {
+  transform: scale(0.95);
+}
+
+.movie-rating {
+  margin: 0.75rem 0;
+  color: var(--gray-color);
+  font-size: 0.95rem;
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.movie-comment {
+  margin-top: 1rem;
+  padding-top: 1rem;
+  border-top: 1px dashed var(--border-color);
+}
+
+.comment-text {
+  margin: 0.5rem 0 0 0;
+  padding: 1rem;
+  background-color: var(--light-color);
+  border-radius: var(--radius-md);
+  color: var(--dark-color);
+  font-style: italic;
+  line-height: 1.6;
+  border-left: 3px solid var(--primary-color);
+}
+
+.rating-emojis {
+  margin-left: 0.5rem;
+  font-size: 1.1rem;
+  letter-spacing: 2px;
+}

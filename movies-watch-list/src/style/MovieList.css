@@ -1,0 +1,274 @@
+/* Import variables if you have them in a separate file */
+:root {
+  --primary-color: #6366f1;
+  --primary-hover: #4f52e0;
+  --primary-light: #e0e7ff;
+  --success-color: #10b981;
+  --danger-color: #ef4444;
+  --warning-color: #f59e0b;
+  --dark-color: #1f2937;
+  --gray-color: #6b7280;
+  --light-color: #f9fafb;
+  --border-color: #e5e7eb;
+
+  --shadow-sm: 0 1px 2px 0 rgba(0, 0, 0, 0.05);
+  --shadow-md: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
+  --shadow-lg: 0 10px 15px -3px rgba(0, 0, 0, 0.1);
+  --shadow-xl: 0 20px 25px -5px rgba(0, 0, 0, 0.1);
+
+  --radius-sm: 0.375rem;
+  --radius-md: 0.5rem;
+  --radius-lg: 0.75rem;
+  --radius-xl: 1rem;
+
+  --transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+/* Movie List Container */
+.movie-list {
+  margin-top: 2rem;
+  animation: fadeIn 0.3s ease-out;
+}
+
+/* Movie List Title */
+.movie-list h3 {
+  margin: 0 0 1.5rem 0;
+  color: var(--dark-color);
+  font-size: 1.5rem;
+  font-weight: 600;
+  letter-spacing: -0.025em;
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  border-bottom: 2px solid var(--border-color);
+  padding-bottom: 1rem;
+}
+
+.movie-list h3::before {
+  content: '📋';
+  font-size: 1.75rem;
+  filter: drop-shadow(var(--shadow-sm));
+}
+
+.movie-list h3::after {
+  content: attr(data-count);
+  margin-left: auto;
+  background: linear-gradient(135deg, var(--primary-color), var(--primary-hover));
+  color: white;
+  font-size: 1rem;
+  font-weight: 500;
+  padding: 0.25rem 0.75rem;
+  border-radius: 2rem;
+  box-shadow: var(--shadow-sm);
+}
+
+/* Empty State Message */
+.empty-message {
+  text-align: center;
+  color: var(--gray-color);
+  padding: 3rem 2rem;
+  background: linear-gradient(135deg, #ffffff 0%, #f9fafb 100%);
+  border-radius: var(--radius-lg);
+  border: 2px dashed var(--border-color);
+  font-size: 1.1rem;
+  font-weight: 500;
+  box-shadow: var(--shadow-sm);
+  transition: var(--transition);
+  animation: slideUp 0.3s ease-out;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1rem;
+}
+
+/* Add icon before empty message */
+.empty-message::before {
+  content: '🎬';
+  font-size: 3rem;
+  opacity: 0.5;
+  filter: grayscale(1);
+  transition: var(--transition);
+}
+
+.empty-message:hover::before {
+  opacity: 1;
+  filter: grayscale(0);
+  transform: scale(1.1);
+}
+
+/* Add hint text after empty message */
+.empty-message::after {
+  content: 'Use the form above to add your first movie!';
+  font-size: 0.9rem;
+  color: var(--gray-color);
+  opacity: 0.8;
+  font-style: italic;
+}
+
+/* Movie List Grid/Container */
+.movies-container {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+  margin-top: 1rem;
+}
+
+/* Animation for when movies are loaded */
+@keyframes slideUp {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+/* Loading State (optional) */
+.movie-list-loading {
+  text-align: center;
+  padding: 3rem;
+  color: var(--gray-color);
+  font-size: 1.1rem;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1rem;
+}
+
+.movie-list-loading::before {
+  content: '';
+  width: 40px;
+  height: 40px;
+  border: 3px solid var(--border-color);
+  border-top-color: var(--primary-color);
+  border-radius: 50%;
+  animation: spin 1s linear infinite;
+}
+
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+/* Movie count badge */
+.movie-count {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background: linear-gradient(135deg, var(--primary-color), var(--primary-hover));
+  color: white;
+  font-size: 0.875rem;
+  font-weight: 500;
+  padding: 0.25rem 0.75rem;
+  border-radius: 2rem;
+  margin-left: 1rem;
+  box-shadow: var(--shadow-sm);
+}
+
+/* Responsive Design */
+@media (max-width: 768px) {
+  .movie-list {
+    margin-top: 1.5rem;
+  }
+
+  .movie-list h3 {
+    font-size: 1.25rem;
+    margin-bottom: 1rem;
+    padding-bottom: 0.75rem;
+  }
+
+  .movie-list h3::before {
+    font-size: 1.5rem;
+  }
+
+  .empty-message {
+    padding: 2rem 1rem;
+    font-size: 1rem;
+  }
+
+  .empty-message::before {
+    font-size: 2.5rem;
+  }
+
+  .empty-message::after {
+    font-size: 0.85rem;
+  }
+}
+
+@media (max-width: 480px) {
+  .movie-list h3 {
+    font-size: 1.125rem;
+  }
+
+  .empty-message {
+    padding: 1.5rem 1rem;
+  }
+
+  .empty-message::before {
+    font-size: 2rem;
+  }
+}
+
+/* Dark mode support */
+@media (prefers-color-scheme: dark) {
+  .movie-list h3 {
+    color: #f9fafb;
+    border-bottom-color: #374151;
+  }
+
+  .empty-message {
+    background: linear-gradient(135deg, #2d3748 0%, #1f2937 100%);
+    border-color: #4b5563;
+    color: #9ca3af;
+  }
+
+  .empty-message::after {
+    color: #9ca3af;
+  }
+}
+
+/* Print styles */
+@media print {
+  .movie-list h3::after {
+    background: none;
+    color: black;
+    box-shadow: none;
+    border: 1px solid black;
+  }
+
+  .empty-message {
+    border: 1px solid black;
+    background: none;
+    box-shadow: none;
+  }
+
+  .empty-message::before,
+  .empty-message::after {
+    display: none;
+  }
+}
+
+/* Optional: Add transition for list items */
+.movie-list > * {
+  animation: slideUp 0.3s ease-out;
+  animation-fill-mode: both;
+}
+
+/* Stagger animation for movie items */
+.movie-list > *:nth-child(1) { animation-delay: 0.1s; }
+.movie-list > *:nth-child(2) { animation-delay: 0.2s; }
+.movie-list > *:nth-child(3) { animation-delay: 0.3s; }
+.movie-list > *:nth-child(4) { animation-delay: 0.4s; }
+.movie-list > *:nth-child(5) { animation-delay: 0.5s; }
